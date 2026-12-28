@@ -1,22 +1,27 @@
-"""One-line ramen recipe (199 characters, one sentence)."""
+"""One-line recipe for the perfect bowl of ramen (make.fun entry).
 
-from pathlib import Path
+Writes a single sentence (199 characters) to entry.txt in the output
+directory: broth built from ginger, garlic, and chili in chicken stock,
+quantified seasoning, noodle timing, toppings, and a memorable close.
+Chosen from 48 variants by pairwise tournament (see ramen-variants.md
+in the working notes); avoids the earlier tare premise entirely.
+"""
+
+import os
 
 LINE = (
-    "Warm bowl with tare (2 tbsp soy, 1 tsp mirin, chili-sesame oil), add 400ml "
-    "chicken broth simmered 10 min with garlic, ginger, mushroom stems, fresh "
-    "noodles boiled 90 sec, 6½-min egg, scallions, nori."
+    "Simmer ginger, garlic, and chili in 3 cups chicken stock, "
+    "add 2 tbsp soy sauce and 1 tsp sesame oil, cook noodles 2 minutes, "
+    "top with a 6½-min jammy egg, scallions, and chili crisp, "
+    "and slurp loudly."
 )
 
 
 def main() -> None:
-    try:
-        Path("/output/entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    except OSError:
-        Path(__file__).with_name("entry.txt").write_text(
-            LINE + "\n", encoding="utf-8"
-        )
-    print(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
